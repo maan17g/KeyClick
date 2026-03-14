@@ -1,4 +1,4 @@
-Here's the full README.md text — just copy and paste it:
+
 
 ---
 
