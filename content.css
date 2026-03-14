@@ -1,0 +1,145 @@
+/* KeyClick v3 — content.css */
+
+.kc-btn {
+  position: absolute;
+  z-index: 2147483600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px 5px 6px;
+  background: #1c1b19;
+  border-radius: 6px;
+  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1;
+  user-select: none;
+  cursor: grab;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.28);
+  pointer-events: all !important;
+  transition: opacity 0.15s, box-shadow 0.15s;
+}
+
+.kc-btn.kc-floating {
+  outline: 2px dashed #d4570a;
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.kc-btn.kc-placed {
+  opacity: 0.75;
+}
+
+.kc-btn.kc-placed:hover {
+  opacity: 1;
+}
+
+.kc-btn.kc-drag {
+  cursor: grabbing;
+  opacity: 1;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.kc-key {
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background: #d4570a;
+  color: #fff;
+  border-radius: 3px;
+  padding: 2px 5px;
+  letter-spacing: 0.2px;
+  flex-shrink: 0;
+}
+
+.kc-lbl {
+  font-size: 11px;
+  font-weight: 500;
+  color: #ede9e0;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kc-grip {
+  color: #4a4845;
+  font-size: 13px;
+  cursor: grab;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Flash feedback */
+.kc-flash-ok {
+  animation: kc-ok 0.4s ease forwards;
+}
+@keyframes kc-ok {
+  0%   { box-shadow: 0 0 0 0   rgba(74,200,100,0.7); }
+  50%  { box-shadow: 0 0 0 8px rgba(74,200,100,0); }
+  100% { box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+}
+
+.kc-flash-fail {
+  animation: kc-fail 0.4s ease forwards;
+}
+@keyframes kc-fail {
+  0%   { box-shadow: 0 0 0 0   rgba(220,50,50,0.7); }
+  50%  { box-shadow: 0 0 0 8px rgba(220,50,50,0); }
+  100% { box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+}
+
+/* Nudge tooltip */
+.kc-nudge {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1c1b19;
+  color: #ede9e0;
+  font-size: 10px;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 5px;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  animation: kc-nudgein 0.2s ease, kc-nudgeout 0.4s ease 4.6s forwards;
+  z-index: 2147483601;
+}
+.kc-nudge::after {
+  content: '';
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1c1b19;
+}
+@keyframes kc-nudgein  { from { opacity:0; transform:translateX(-50%) translateY(4px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+@keyframes kc-nudgeout { to   { opacity:0; } }
+
+/* Context menu */
+.kc-menu {
+  position: absolute;
+  z-index: 2147483647;
+  background: #ffffff;
+  border: 1px solid #e4e2dc;
+  border-radius: 8px;
+  padding: 4px;
+  min-width: 155px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+  animation: kc-menuin 0.1s ease;
+}
+@keyframes kc-menuin { from { opacity:0; transform:scale(0.95) translateY(-3px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+.kc-mi {
+  padding: 7px 11px;
+  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1c1b19;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.kc-mi:hover        { background: #f7f6f3; }
+.kc-mi-danger       { color: #c0392b; }
+.kc-mi-danger:hover { background: #fdf2f2; }
